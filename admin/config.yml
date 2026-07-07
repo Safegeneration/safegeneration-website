@@ -1,0 +1,39 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "content/images"
+public_folder: "/content/images"
+
+locale: "ar"
+
+collections:
+  - name: "site"
+    label: "محتوى الموقع"
+    files:
+      - file: "content/data.json"
+        label: "المحتوى العام للموقع"
+        name: "site"
+        fields:
+          - { label: "عنوان الصفحة الرئيسية", name: "heroTitle", widget: "string" }
+          - { label: "وصف الصفحة الرئيسية", name: "heroDesc", widget: "text" }
+          - { label: "من نحن - الفقرة الأولى", name: "aboutP1", widget: "text" }
+          - { label: "من نحن - الفقرة الثانية", name: "aboutP2", widget: "text" }
+          - { label: "الهاتف / واتساب", name: "phone", widget: "string" }
+          - { label: "البريد الإلكتروني", name: "email", widget: "string" }
+          - { label: "الموقع الجغرافي", name: "location", widget: "string" }
+          - label: "أعضاء الفريق"
+            name: "team"
+            widget: "list"
+            summary: "{{name}} — {{role}}"
+            fields:
+              - { label: "الاسم", name: "name", widget: "string" }
+              - { label: "المنصب", name: "role", widget: "string" }
+              - { label: "الصورة", name: "photo", widget: "image", required: false }
+          - label: "الفعالية القادمة"
+            name: "event"
+            widget: "object"
+            fields:
+              - { label: "عنوان الفعالية", name: "title", widget: "string" }
+              - { label: "وصف الفعالية", name: "desc", widget: "text" }
+              - { label: "صورة الفعالية", name: "photo", widget: "image", required: false }
